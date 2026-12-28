@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 
 process.chdir(path.dirname(fileURLToPath(import.meta.url)))
@@ -20,6 +21,9 @@ function renderAddress(input){
 }
 function assemble(release){
  const output=new Map()
+ const versions=new Map(['style.css','script.js'].map(asset=>[
+  asset,createHash('sha256').update(fs.readFileSync(asset)).digest('hex').slice(0,12)
+ ]))
  const address=release?renderAddress(process.env.LEGAL_ADDRESS):'Die Anschrift wird für die Veröffentlichung ergänzt.'
  const formURL=release?(process.env.FORM_URL||'').trim():''
  if(release)check(/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]{40,160}\/exec$/.test(formURL),'FORM_URL muss eine gültige Apps-Script-Web-App sein.')
@@ -46,6 +50,9 @@ function assemble(release){
   for(const [,url] of source.matchAll(/(?:src|href)="([^"]+)"/g)){
    if(/^(https:\/\/|mailto:|data:|#)/.test(url))continue
    check(files.includes(url.split('#')[0]),'Fehlerhafter lokaler Verweis in '+name)
+  }
+  for(const [asset,version] of versions){
+   source=source.replaceAll('"'+asset+'"','"'+asset+'?v='+version+'"')
   }
   output.set(name,source)
  }
