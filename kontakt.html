@@ -44,12 +44,18 @@
   <form id="kontakt" data-endpoint="@@FORM_URL@@">
    <fieldset disabled>
    <label class="trap" aria-hidden="true">Dieses Feld bitte freilassen<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
-   <label for="mail">Deine E-Mail-Adresse</label>
+   <label for="name">Dein Name <small class="mandatory">Pflichtfeld</small></label>
+   <input type="text" name="name" id="name" autocomplete="name" minlength="1" maxlength="100" required placeholder="Wie heißt du?">
+   <label for="mail">Deine E-Mail-Adresse <small class="mandatory">Pflichtfeld</small></label>
    <input type="email" name="email" id="mail" autocomplete="email" maxlength="254" required placeholder="du@beispiel.de">
-   <div class="line"><label for="message">Deine Nachricht</label><span id="count" hidden>0 / 4.000</span></div>
+   <div class="line"><label for="message">Deine Nachricht <small class="mandatory">Pflichtfeld</small></label><span id="count" hidden>0 / 4.000</span></div>
    <textarea name="message" id="message" rows="6" minlength="10" maxlength="4000" required placeholder="Worum geht es?" aria-describedby="hint"></textarea>
    <small id="hint">Mindestens 10 Zeichen</small>
-   <p class="note">Über Google Apps Script kommt deine Nachricht bei mir per E-Mail an. Bitte schick mir keine sensiblen Angaben. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+   <p class="note">Über Google Apps Script kommt deine Nachricht bei mir per E-Mail an. Bitte schick mir keine sensiblen Angaben.</p>
+   <label class="privacy" for="privacy">
+    <input id="privacy" name="privacy" type="checkbox" value="accepted" required autocomplete="off">
+    <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener noreferrer">Datenschutzhinweise</a> gelesen und akzeptiere sie. <small class="mandatory">Pflichtfeld</small></span>
+   </label>
    <button class="button" type="submit" disabled><span>Nachricht senden</span> <svg aria-hidden="true"><use href="#out"/></svg></button>
    </fieldset>
    <p class="note" data-vorschau>Entwurf · Der Versand ist deaktiviert.</p>

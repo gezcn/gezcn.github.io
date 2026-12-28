@@ -59,6 +59,7 @@ if(form){
  const ready=/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]{40,160}\/exec$/.test(endpoint)
  const fields=form.querySelector('fieldset'),send=form.querySelector('button')
  const address=form.elements.email,text=form.elements.message
+ const person=form.elements.namedItem('name'),privacy=form.elements.privacy
  const count=document.getElementById('count'),feedback=document.getElementById('feedback')
  let start=0, busy=false
  function startTimer(){
@@ -74,12 +75,16 @@ if(form){
   feedback.focus()
  }
  function update(){
+  const name=person.value.trim()
+  const validName=/\p{L}/u.test(name)&&Array.from(name).length<=100&&!/[\x00-\x1f\x7f]/.test(person.value)
+  person.setCustomValidity(validName?'':'Bitte gib einen Namen mit mindestens einem Buchstaben und höchstens 100 Zeichen ein.')
+  privacy.setCustomValidity(privacy.checked?'':'Bitte lies und akzeptiere die Datenschutzhinweise.')
   text.setCustomValidity(text.value&&Array.from(text.value.trim()).length<10?'Bitte schreibe mindestens zehn Zeichen.':'')
   count.textContent=text.value.length.toLocaleString('de-DE')+' / 4.000'
   feedback.hidden=true
  }
- address.addEventListener('input',update)
- text.addEventListener('input',update)
+ form.addEventListener('input',update)
+ form.addEventListener('change',update)
  form.addEventListener('submit',async e=>{
   e.preventDefault()
   if(!ready||busy||!start)return
@@ -87,7 +92,8 @@ if(form){
   if(age<2000)return show('Bitte warte einen Moment und versuche es erneut.',true)
   if(age>7200000)return show('Die Seite ist seit über zwei Stunden geöffnet. Kopiere deinen Text und lade die Seite neu.',true)
   update()
-  if(!form.reportValidity())return
+  if(!form.reportValidity()||!privacy.checked)return
+  const name=person.value.trim()
   const email=address.value.trim(),message=text.value.trim(),_honey=form.elements._honey.value
   if(_honey)return show('Die Nachricht konnte nicht gesendet werden.',true)
   busy=true
@@ -97,7 +103,7 @@ if(form){
   try{
    const response=await fetch(endpoint,{
     method:'POST',mode:'cors',credentials:'omit',redirect:'follow',
-    body:new URLSearchParams({email,message,_honey,started:String(start)}),signal:controller.signal
+    body:new URLSearchParams({name,email,message,privacy:'accepted',_honey,started:String(start)}),signal:controller.signal
    })
    if(!response.ok||(await response.json()).ok!==true)throw Error('Keine Bestätigung')
    form.reset()
