@@ -1,3 +1,24 @@
+const pageLanguage=document.documentElement.lang||'de'
+const numberLocale=pageLanguage==='ar'?'ar-EG':pageLanguage
+const homePath=['en','it','tr','nl','ar'].includes(pageLanguage)?'/'+pageLanguage+'/':'/'
+const languagePicker=document.querySelector('details.locale')
+if(languagePicker){
+ const toggle=languagePicker.querySelector('summary')
+ function syncHash(){
+  const hash=['#ideen','#codes','#plattformen','#statistik','#start','#inhalt'].includes(location.hash)?location.hash:''
+  for(const link of languagePicker.querySelectorAll('a'))link.hash=hash
+ }
+ syncHash()
+ window.addEventListener('hashchange',syncHash)
+ document.addEventListener('click',e=>{if(!languagePicker.contains(e.target))languagePicker.open=false})
+ document.addEventListener('focusin',e=>{if(!languagePicker.contains(e.target))languagePicker.open=false})
+ document.addEventListener('keydown',e=>{
+  if(languagePicker.open&&e.key==='Escape'){
+   e.preventDefault();languagePicker.open=false;toggle.focus()
+  }
+ })
+ window.addEventListener('pageshow',()=>{languagePicker.open=false})
+}
 let reportCodeCopy
 if(document.getElementById('copy')){
 const copy=document.getElementById('copy'),code=document.getElementById('code')
@@ -87,7 +108,7 @@ if(form){
   person.setCustomValidity(validName?'':'Bitte gib einen Namen mit mindestens einem Buchstaben und höchstens 100 Zeichen ein.')
   privacy.setCustomValidity(privacy.checked?'':'Bitte lies und akzeptiere die Datenschutzhinweise.')
   text.setCustomValidity(text.value&&Array.from(text.value.trim()).length<10?'Bitte schreibe mindestens zehn Zeichen.':'')
-  count.textContent=text.value.length.toLocaleString('de-DE')+' / 4.000'
+  count.textContent=text.value.length.toLocaleString(numberLocale)+' / '+(4000).toLocaleString(numberLocale)
   feedback.hidden=true
  }
  form.addEventListener('input',update)
@@ -138,8 +159,8 @@ if(form){
  const panel=document.querySelector('details.community')
  if(!panel||!['gezcn.com','localhost','127.0.0.1'].includes(location.hostname))return
  const platforms={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube'}
- const format=new Intl.NumberFormat('de-DE')
- const stamp=new Intl.DateTimeFormat('de-DE',{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
+ const format=new Intl.NumberFormat(numberLocale)
+ const stamp=new Intl.DateTimeFormat(numberLocale,{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
  let latest=0, requested=0, busy=false
  function render(data){
   const keys=Object.keys(platforms)
@@ -182,7 +203,7 @@ if(form){
   busy=true
   requested=Date.now()
   try{
-   const response=await fetch('community.json',{credentials:'omit',cache:'no-cache',redirect:'error',signal:AbortSignal.timeout(8500)})
+   const response=await fetch('/community.json',{credentials:'omit',cache:'no-cache',redirect:'error',signal:AbortSignal.timeout(8500)})
    if(response.ok)render(await response.json())
   }catch{}finally{busy=false}
  }
@@ -198,10 +219,10 @@ if(form){
  if(location.origin!=='https://gezcn.com')return
  const settings=document.querySelectorAll('button[data-cookies]')
  const dialog=document.createElement('dialog')
- if(!settings.length||typeof dialog.showModal!=='function')return
+ if(!settings.length||typeof dialog.show!=='function')return
  const id=document.querySelector('meta[name="gezcn-ga4"]')?.content||''
  const configured=/^G-[A-Z0-9]{10}$/.test(id)&&!/^G-(?:X{10}|0{10})$/.test(id)
- const home=()=>configured&&(location.pathname==='/'||location.pathname==='/index.html')
+ const home=()=>configured&&(location.pathname===homePath||location.pathname===homePath+'index.html')
  const pref='__Host-gezcn-statistik',lifetime=180*86400,disabled='ga-disable-'+id
  let running=false,started=false,blocked=false,failed=false,tag,timer,channel
 
@@ -294,7 +315,7 @@ if(form){
   // Also keep enhanced measurement and user-provided data disabled in the stream.
   gtag('config',id,{
    allow_google_signals:false,allow_ad_personalization_signals:false,
-   page_location:'https://gezcn.com/',page_title:'GEZCN Home & Interior',
+   page_location:'https://gezcn.com'+homePath,page_title:'GEZCN Home & Interior',
    page_referrer:'',ignore_referrer:true,send_page_view:false,...campaign(),
    cookie_domain:'none',cookie_path:'/',cookie_flags:'SameSite=Lax;Secure',
    cookie_expires:Math.max(1,Math.floor(left/1000)),cookie_update:false
@@ -371,8 +392,11 @@ if(form){
  }
  function open(){
   update(choice())
-  dialog.showModal()
+  dialog.show()
  }
+ document.addEventListener('keydown',event=>{
+  if(dialog.open&&event.key==='Escape'&&!event.defaultPrevented)dialog.close()
+ })
  close.addEventListener('click',()=>dialog.close())
  reject.addEventListener('click',()=>save(false))
  accept.addEventListener('click',()=>choice()?.allowed?dialog.close():save(true))

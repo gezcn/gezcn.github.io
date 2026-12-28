@@ -242,10 +242,12 @@ form .button span{font-size:inherit;line-height:inherit}
 @media(max-width:610px){
  .brand{font-size:25px}.brand span{margin-left:9px;padding-left:9px;max-width:86px}
  .top nav{gap:10px;font-size:13px}.social{gap:12px}.social svg{width:19px}
- .room-head .inline-link{position:absolute;right:0;top:-15px;min-height:44px;font-size:13px;border:0;gap:6px}
+ .room-head .inline-link{grid-area:1/2;justify-self:end;min-height:44px;font-size:13px;border:0;gap:6px}
  .roombook{padding-block:42px}
- .room-head{position:relative;margin-bottom:24px}
- .room-head .eyebrow{margin-bottom:17px}
+ .room-head{display:grid;grid-template-columns:minmax(0,1fr) fit-content(63%);gap:4px 10px;align-items:center;margin:-14px 0 24px}
+ .room-head>div{display:contents}
+ .room-head h2{grid-row:2;grid-column:1/-1}
+ .room-head .eyebrow{grid-area:1/1;margin:0;overflow-wrap:anywhere}
  .rooms-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;gap:14px;margin-inline:-6vw;padding:4px 6vw 10px;scroll-padding-inline:6vw;scrollbar-width:thin;scrollbar-color:#ad9077 #e6decf}
  .story{scroll-snap-align:start;flex:0 0 79%}
  .shot{aspect-ratio:.96}.story h3{font-size:28px}
@@ -302,3 +304,87 @@ button[data-cookies]:hover{text-decoration:underline}
 }
 #gezcn-consent div button:hover{background:#583e2f}
 @media(max-width:19rem){#gezcn-consent div{grid-template-columns:1fr}}
+
+/* Language menu */
+.portal-tools{position:absolute;z-index:5;right:clamp(26px,4vw,74px);top:clamp(24px,3vw,52px);display:flex;align-items:center;gap:22px;direction:ltr}
+.portal-tools .contact-link{position:static}
+.locale{position:relative;z-index:6;flex:none;color:var(--ink);font:500 14px/1.35 'Segoe UI',Arial,sans-serif}
+.locale summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:8px 13px;border:1px solid var(--line);border-radius:24px;cursor:pointer;list-style:none;font-size:13px;font-weight:600;letter-spacing:.025em;transition:background .16s}
+.locale summary::-webkit-details-marker{display:none}
+.locale .globe{width:18px;height:18px}
+.locale .chevron{width:13px;height:13px;stroke-width:2}
+.locale[open] .chevron{transform:rotate(180deg)}
+.locale summary:hover,.locale[open] summary{background:var(--canvas)}
+.language-list{position:absolute;right:0;top:calc(100% + 8px);width:196px;max-height:calc(100dvh - 92px);overflow:auto;overscroll-behavior:contain;padding:7px;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 40px #2c1a112b,0 1px 5px #3928150c;background:var(--cream)}
+.language-list strong{display:block;color:var(--muted);font-size:12px;font-weight:500;line-height:1.5;padding:7px 10px 10px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.locale .language-list a{display:flex;align-items:center;justify-content:space-between;min-height:43px;padding:8px 12px;text-align:left;border-radius:8px}
+.locale .language-list [lang=ar]{font-size:17px}
+.locale .language-list a[aria-current]{background:#eee6db;color:#573a28;font-weight:600}
+.locale .language-list a:is(:hover,:focus-visible){background:var(--canvas);outline-offset:-2px;color:var(--ink)}
+.locale .language-list a svg{visibility:hidden;width:17px;height:17px;stroke-width:2}
+.locale .language-list a[aria-current] svg{visibility:visible}
+#gezcn-consent{z-index:4}
+body:has(.locale[open]) #gezcn-consent{visibility:hidden}
+.top .social{direction:ltr;gap:clamp(11px,1.35vw,20px)}
+.top .social>a:nth-child(3) svg{width:24px;height:24px}
+.top nav{margin-right:clamp(17px,2.4vw,45px);gap:clamp(14px,2vw,32px)}
+.top nav a{text-align:center;line-height:1.35}
+.textpage h1,.offer-details h2,.cooperate h2,.contact h1{overflow-wrap:anywhere;hyphens:auto}
+#count,.channel span,[href^="mailto:"],address,#code,.photo-controls{direction:ltr;unicode-bidi:isolate}
+:lang(tr) .eyebrow,:lang(tr) .kicker{letter-spacing:.12em}
+html[dir=rtl] :is(h1,h2,h3):not(#name){letter-spacing:normal;line-height:1.3}
+html[dir=rtl] :is(.eyebrow,.kicker,.quick,.channel strong,.word){letter-spacing:normal}
+html[dir=rtl] :is(.eyebrow,.kicker){font-size:15px}
+html[dir=rtl] :is(.top,.portal,.identity,.photo-controls,.channel,.word,.brand){direction:ltr}
+html[dir=rtl] :is(.hub,.top nav,.contact-link){direction:rtl}
+html[dir=rtl] .contact-link{font-size:16px}
+html[dir=rtl] :is(.room-head,.story,.offer-details,.contact,.textpage,.numbers,.cooperate,footer nav,#gezcn-consent) {text-align:right}
+html[dir=rtl] :is(.textpage strong, .channel span, .numbers time){unicode-bidi:isolate}
+html[dir=rtl] .textpage strong{unicode-bidi:plaintext}
+html[dir=rtl] .offer-details #code{letter-spacing:.1em}
+html[dir=rtl] .numbers table{text-align:left}
+html[dir=rtl] .numbers th:first-child{text-align:right}
+html[dir=rtl] .numbers time{direction:rtl}
+html[dir=rtl] .numbers p{font-size:14px}
+html[dir=rtl] .mandatory{margin:0 5px 0 0}
+html[dir=rtl] #gezcn-consent>button{left:7px;right:auto}
+html[dir=rtl] #gezcn-purpose{padding-left:38px;padding-right:0;font-size:16px}
+html[dir=rtl] .textpage address{text-align:right}
+html[dir=rtl] .deal strong{display:inline-block}
+@media(min-width:901px) and (max-width:1180px){
+ .top .brand span{display:none}
+ .top nav{font-size:14px}
+}
+@media(max-width:900px){
+ .top nav{gap:12px;margin:0}
+ .top nav a{max-width:48%}
+}
+@media(max-width:800px){
+ .portal-tools{right:5.7%;top:18px;gap:9px}
+ .portal-tools .locale summary{color:white;min-height:40px;padding:7px 12px;background:#1f0f0847;border:1px solid #ffffff95;backdrop-filter:blur(8px)}
+ .portal-tools .locale summary:is(:hover,:focus-visible),.portal-tools .locale[open] summary{background:#2c180e94}
+}
+@media(max-width:560px){
+ .top .brand span{display:none}
+ .top .social{gap:10px}
+ .top .social>a{min-width:21px}
+ .top .social>a:nth-child(3) svg{width:21px;height:21px}
+ .top .locale summary{gap:5px;padding:7px 9px;min-height:40px}
+ .top nav{gap:8px}
+ .quick{padding-inline:14px;gap:9px}
+}
+@media(max-width:400px){
+ .quick{font-size:16px}
+ .community summary{column-gap:8px}
+ :is(html[lang=en],html[lang=nl],html[lang=it]) .community summary{font-size:12px}
+ .top nav{font-size:12px}
+}
+@media(max-width:365px){
+ .portal-tools{top:12px;gap:7px}
+ .top .social{gap:8px}
+ .top .social>a{display:none}
+ .quick{font-size:15px}
+ .top nav{gap:5px}
+ .community summary{font-size:12px}
+ .community summary span svg{display:none}
+}

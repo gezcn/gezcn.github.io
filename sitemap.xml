@@ -3,4 +3,9 @@
   <url>
     <loc>https://gezcn.com/</loc>
   </url>
+  <url><loc>https://gezcn.com/en/</loc></url>
+  <url><loc>https://gezcn.com/it/</loc></url>
+  <url><loc>https://gezcn.com/tr/</loc></url>
+  <url><loc>https://gezcn.com/nl/</loc></url>
+  <url><loc>https://gezcn.com/ar/</loc></url>
 </urlset>
