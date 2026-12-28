@@ -23,35 +23,39 @@ copy.addEventListener('click',async()=>{
 }
 const picture=document.getElementById('picture')
 if(picture){
- const caption=document.getElementById('subject')
- const watch=document.getElementById('watch')
- const items=[{image:picture,href:watch.href,title:caption.textContent},
-  ...[...document.querySelectorAll('.reel')].map(a=>({
-   image:a.querySelector('img'),href:a.href,title:a.querySelector('h3').textContent.trim()
-  }))]
- const slides=items.map(({image,href,title})=>({src:image.getAttribute('src'),alt:image.alt,href,title}))
- const counter=document.getElementById('position')
- let index=0
- function move(n){
-  index=(index+slides.length+n)%slides.length
-  const slide=slides[index]
+ const cover=picture.closest('.cover')
+ const number=document.getElementById('position')
+ const slides=[picture,...document.querySelectorAll('.story img')].map(img=>({src:img.getAttribute('src'),alt:img.alt}))
+ let active=0,origin
+ function showSlide(direction) {
+  active=(active+direction+slides.length)%slides.length
+  const slide=slides[active]
   picture.src=slide.src
   picture.alt=slide.alt
-  caption.textContent=slide.title
-  watch.href=slide.href
-  watch.setAttribute('aria-label','Reel ansehen – '+slide.title)
-  counter.textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')
+  cover.dataset.slide=active+1
+  number.textContent=String(active+1).padStart(2,'0')
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&picture.animate)picture.animate([{opacity:.63,transform:'scale(1.02)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'})
  }
- const arrows=document.querySelector('.arrows')
- arrows.hidden=false
- document.getElementById('prev').onclick=()=>move(-1)
- document.getElementById('next').onclick=()=>move(1)
- arrows.addEventListener('keydown',e=>{
+ cover.querySelector('.photo-controls').hidden=false
+ document.getElementById('prev').onclick=()=>showSlide(-1)
+ document.getElementById('next').onclick=()=>showSlide(1)
+ cover.addEventListener('keydown',e=>{
   if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
    e.preventDefault()
-   move(e.key==='ArrowRight'?1:-1)
+   showSlide(e.key==='ArrowRight'?1:-1)
   }
  })
+ cover.addEventListener('touchstart',e=>{
+  origin=e.touches.length===1&&!e.target.closest('button')?e.touches[0]:null
+ },{passive:true})
+ cover.addEventListener('touchend',e=>{
+  if(!origin)return
+  const dx=e.changedTouches[0].clientX-origin.clientX
+  const dy=e.changedTouches[0].clientY-origin.clientY
+  origin=null
+  if(Math.abs(dx)>48&&Math.abs(dx)>1.7*Math.abs(dy))showSlide(dx<0?1:-1)
+ },{passive:true})
+ cover.addEventListener('touchcancel',()=>{origin=null})
 }
 const form=document.getElementById('kontakt')
 if(form){

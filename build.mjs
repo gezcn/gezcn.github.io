@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url'
 
 process.chdir(path.dirname(fileURLToPath(import.meta.url)))
 const pages=['index.html','kontakt.html','impressum.html','datenschutz.html']
-const assets=['style.css','script.js','CNAME','robots.txt','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif']
+const assets=['style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif']
 const files=[...pages,...assets]
 const business='gezcn.business@gmail.com'
 const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
@@ -27,6 +27,13 @@ function assemble(release){
   check(fs.lstatSync(name).isFile(),'Quelldatei fehlt oder ist keine Datei.')
   if(!pages.includes(name)){output.set(name,fs.readFileSync(name));continue}
   let source=fs.readFileSync(name,'utf8')
+  if(name==='index.html'){
+   check(source.includes('rel="canonical" href="https://gezcn.com/"')&&!/name="robots" content="[^"]*noindex/i.test(source),'Indexierbarkeit der Startseite prüfen.')
+   const data=JSON.parse(source.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)?.[1]||'null')
+   check(data?.['@graph']?.some(entry=>entry['@type']==='WebSite'&&entry.name==='GEZCN'&&entry.url==='https://gezcn.com/'),'Seitennamen prüfen.')
+  }else{
+   check(source.includes('name="robots" content="noindex,'),'Suchschutz der Unterseite prüfen.')
+  }
   check(source.split('@@ADDRESS@@').length===(name==='impressum.html'?2:1),'Adressplatzhalter prüfen.')
   if(release)check(!source.includes('data-datenschutz-entwurf'),'Bitte zuerst die Datenschutzhinweise fertigstellen.')
   source=source.replaceAll('@@EMAIL@@',()=>escape(business)).replace('@@ADDRESS@@',()=>address)
