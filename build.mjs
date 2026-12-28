@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url'
 
 process.chdir(path.dirname(fileURLToPath(import.meta.url)))
 const pages=['index.html','kontakt.html','impressum.html','datenschutz.html']
-const assets=['style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif']
+const assets=['community.json','style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif']
 const files=[...pages,...assets]
 const business='gezcn.business@gmail.com'
 const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])

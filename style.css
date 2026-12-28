@@ -71,6 +71,32 @@ em{color:var(--accent);font-weight:400}
 .quick>svg:first-child{width:24px;height:24px}
 .discover{justify-content:center;margin:15px auto 0;width:fit-content;gap:9px;font-size:14px;color:#645446;min-height:44px}
 .discover svg{width:16px;height:16px}
+
+/* Community */
+.community{margin:10px auto 0;color:var(--muted);font-size:clamp(13px,1vw,15px);font-variant-numeric:tabular-nums;line-height:1.45}
+.community summary{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;list-style:none;cursor:pointer;min-height:44px;gap:6px clamp(10px,1.3vw,20px)}
+.community summary::-webkit-details-marker{display:none}
+.community summary span{display:inline-flex;align-items:center;gap:.32em;white-space:nowrap}
+.community summary b{color:var(--ink);font-weight:600}
+.community summary svg{width:1.23em;height:1.23em;color:var(--accent);flex:none}
+.community summary>svg{color:var(--muted)}
+.community summary:hover,.community[open] summary>svg{color:var(--accent)}
+.community:not([hidden])+.discover{margin-top:0}
+.numbers{margin:0 auto 10px;padding:12px 14px 14px;border-radius:10px;background:var(--canvas)}
+.numbers table{border-collapse:collapse;width:100%;font-size:13px;text-align:right}
+.numbers th{font-weight:500;color:var(--ink)}
+.numbers thead th{font-size:12px;color:var(--muted);padding-bottom:5px}
+.numbers th:first-child{text-align:left}
+.numbers tbody tr{border-top:1px solid var(--line)}
+.numbers td{padding:7px 0;color:var(--ink);font-weight:600}
+.numbers time{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.numbers p{font-size:12px;line-height:1.45;margin-top:5px;text-wrap:pretty}
+@media(max-width:365px){
+ .community{font-size:12px}
+ .community summary{column-gap:8px}
+ .community summary span svg{display:none}
+ .numbers{padding:10px 8px}.numbers table{font-size:12px}.numbers thead th{font-size:11px}
+}
 /* Räume und Rabattcodes */
 .room-intro{max-width:63ch;margin:-8px 0 30px;color:var(--muted);font-size:clamp(15px,1.3vw,18px);line-height:1.6;text-wrap:pretty}
 .roombook{padding-block:clamp(60px,7.4vw,118px)}
@@ -162,7 +188,7 @@ form .button span{font-size:inherit;line-height:inherit}
  .brand span{display:none}.top nav{font-size:14px;gap:19px}
 }
 @media(min-width:801px){
- .portal{grid-template-rows:1fr max-content minmax(78px,.85fr)}
+ .portal{grid-template-rows:1fr max-content minmax(62px,.34fr)}
  .photo-actions{padding-left:12px}
 }
 @media(max-width:900px){
@@ -245,3 +271,34 @@ form .button span{font-size:inherit;line-height:inherit}
  .offer-details h2{font-size:29px}
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* Optional statistics */
+button[data-cookies]{min-height:44px;text-underline-offset:.25em}
+button[data-cookies]:hover{text-decoration:underline}
+#gezcn-consent:not([open]),#gezcn-choice:empty{display:none}
+#gezcn-consent{
+ position:fixed;inset:auto 0 max(12px,env(safe-area-inset-bottom)) 0;margin:0 auto;
+ width:min(32rem,94vw);max-width:94vw;max-height:90vh;max-height:90dvh;
+ overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;
+ padding:clamp(15px,3vw,20px);border:1px solid var(--line);border-radius:12px;
+ color:var(--ink);background:var(--cream);box-shadow:0 12px 48px #30251e33;
+ font:normal .9375rem/1.48 'Segoe UI',Arial,sans-serif
+}
+#gezcn-consent::backdrop{background:#30251e20}
+#gezcn-purpose{padding-right:38px}
+#gezcn-consent>button{
+ position:absolute;top:7px;right:7px;width:44px;height:44px;
+ font:400 1.65rem/1 var(--serif);color:var(--muted);border-radius:50%
+}
+#gezcn-consent>button:hover{background:var(--canvas)}
+#gezcn-consent>button:focus-visible{outline:2px solid var(--accent);outline-offset:-6px}
+#gezcn-consent p{margin:0 0 10px}
+#gezcn-consent a{white-space:nowrap;color:var(--accent);text-decoration:underline;text-underline-offset:.2em}
+#gezcn-choice{font-weight:600}
+#gezcn-consent div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+#gezcn-consent div button{
+ padding:11px 6px;min-height:46px;color:white;background:var(--green);
+ font-weight:550;line-height:1.35;border-radius:8px
+}
+#gezcn-consent div button:hover{background:#583e2f}
+@media(max-width:19rem){#gezcn-consent div{grid-template-columns:1fr}}

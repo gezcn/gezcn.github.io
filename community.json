@@ -1,0 +1,35 @@
+{
+  "instagram": {
+    "followers": {
+      "value": 1150,
+      "at": "2026-12-28T21:31:47.543Z"
+    },
+    "likes": {
+      "value": 13301,
+      "at": "2026-12-28T21:38:39.188Z",
+      "posts": 12
+    }
+  },
+  "tiktok": {
+    "followers": {
+      "value": 448,
+      "at": "2026-12-28T21:38:35.968Z"
+    },
+    "likes": {
+      "value": 30000,
+      "at": "2026-12-28T21:38:35.968Z",
+      "rounded": true
+    }
+  },
+  "youtube": {
+    "followers": {
+      "value": 2,
+      "at": "2026-12-28T21:38:37.353Z"
+    },
+    "likes": {
+      "value": 12,
+      "at": "2026-12-28T21:38:37.353Z",
+      "posts": 3
+    }
+  }
+}
