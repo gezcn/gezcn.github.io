@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontakt · GEZCN</title>
+<meta name="description" content="Deine Fragen und Ideen für eine Zusammenarbeit mit GEZCN.">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src @@CONNECT@@; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="ico">
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+ <symbol id="two" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v10a1 1 0 0 0 1 1h1"/></symbol>
+ <symbol id="tick" viewBox="0 0 24 24"><path d="m3 13 6 6L21 5"/></symbol>
+</svg>
+<header class="frame top">
+<a href="index.html" class="brand">GEZCN<span>Home &amp; Interior</span></a>
+<nav aria-label="Hauptnavigation"><a href="index.html#ideen">Wohnideen</a><a href="index.html#codes">Rabattcode</a><a href="kontakt.html">Kontakt</a></nav>
+<div class="social">
+  <a aria-label="Instagram @gezcnn" href="https://www.instagram.com/gezcnn/" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><rect x="2.6" y="2.6" width="18.8" height="18.8" rx="5.4"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.6" cy="6.5" r="1.15" fill="currentColor" stroke="none"/></svg></a>
+  <a aria-label="TikTok @gezcn" href="https://www.tiktok.com/@gezcn" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M13.5 2h3.1a5.6 5.6 0 0 0 5.1 5.1v3.2a8 8 0 0 1-5.1-1.6v7a6.7 6.7 0 1 1-6.7-6.9l.9.06v3.37a3.5 3.5 0 1 0 2.7 3.46Z"/></svg></a>
+  <a aria-label="YouTube @GEZCN" href="https://www.youtube.com/@GEZCN" rel="noopener noreferrer" target="_blank"><svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></svg></a>
+ </div>
+</header>
+<main id="inhalt">
+<section class="frame contact split" aria-labelledby="contact">
+ <div>
+  <p class="kicker">Kontakt &amp; Kooperationen</p>
+  <h1 id="contact">Schreib <em>mir.</em></h1>
+  <p class="intro">Du hast eine Frage zu unserer Einrichtung oder eine Idee für eine Zusammenarbeit? Ich freue mich auf deine Nachricht.</p>
+  <a class="textlink" href="mailto:@@EMAIL@@">@@EMAIL@@</a>
+ </div>
+ <div>
+  <noscript><p>Das Formular braucht JavaScript. Du kannst mir <a href="mailto:@@EMAIL@@">direkt per E-Mail schreiben</a>.</p></noscript>
+  <form id="kontakt" data-endpoint="@@FORM_URL@@">
+   <fieldset disabled>
+   <label class="trap" aria-hidden="true">Dieses Feld bitte freilassen<input name="_honey" type="text" tabindex="-1" autocomplete="off"></label>
+   <label for="mail">Deine E-Mail-Adresse</label>
+   <input type="email" name="email" id="mail" autocomplete="email" maxlength="254" required placeholder="du@beispiel.de">
+   <div class="line"><label for="message">Deine Nachricht</label><span id="count" hidden>0 / 4.000</span></div>
+   <textarea name="message" id="message" rows="6" minlength="10" maxlength="4000" required placeholder="Worum geht es?" aria-describedby="hint"></textarea>
+   <small id="hint">Mindestens 10 Zeichen</small>
+   <p class="note">Über Google Apps Script kommt deine Nachricht bei mir per E-Mail an. Bitte schick mir keine sensiblen Angaben. Mehr dazu im <a href="datenschutz.html">Datenschutz</a>.</p>
+   <button class="button" type="submit" disabled><span>Nachricht senden</span> <svg aria-hidden="true"><use href="#out"/></svg></button>
+   </fieldset>
+   <p class="note" data-vorschau>Entwurf · Der Versand ist deaktiviert.</p>
+   <div id="feedback" role="status" aria-live="polite" tabindex="-1" hidden><span></span> <a href="mailto:@@EMAIL@@" hidden>Direkt per E-Mail schreiben</a></div>
+  </form>
+ </div>
+</section>
+</main>
+<footer><div class="frame"><a class="word" href="index.html">GEZCN</a><nav aria-label="Fußzeile"><a href="kontakt.html">Kontakt</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav></div></footer>
+</body>
+</html>
