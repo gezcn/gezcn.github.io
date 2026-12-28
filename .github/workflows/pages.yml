@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
 
 permissions:
   contents: read
@@ -22,6 +24,8 @@ jobs:
           persist-credentials: false
       - name: Öffentliche Vorlagen prüfen
         run: node build.mjs --check
+      - name: Öffentliche Profilzahlen aktualisieren
+        run: node refresh.mjs
       - name: Impressum im temporären Arbeitsverzeichnis ergänzen
         env:
           LEGAL_ADDRESS: ${{ secrets.LEGAL_ADDRESS }}
