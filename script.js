@@ -161,13 +161,38 @@ if(form){
  const platforms={instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube'}
  const format=new Intl.NumberFormat(numberLocale)
  const stamp=new Intl.DateTimeFormat(numberLocale,{timeZone:'Europe/Berlin',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})
- let latest=0, requested=0, busy=false
- function render(data){
+ const age=new Intl.RelativeTimeFormat(numberLocale,{numeric:'always',style:'short'})
+ const data={}
+ let requested=0, busy=false
+ function updateAges(){
+  for(const time of panel.querySelectorAll('time')){
+   const minutes=Math.floor((Date.now()-Date.parse(time.dateTime))/60000)
+   const old=minutes>=90
+   time.classList.toggle('delayed',old)
+   time.textContent=stamp.format(new Date(time.dateTime)).replace(',','')
+   if(old){
+    const note=document.createElement('span')
+    note.textContent=minutes<1440?age.format(-Math.floor(minutes/60),'hour'):age.format(-Math.floor(minutes/1440),'day')
+    time.append(note)
+   }
+  }
+ }
+ function render(incoming){
   const keys=Object.keys(platforms)
-  const metrics=keys.flatMap(key=>[data[key].followers,data[key].likes])
-  if(metrics.some(m=>!Number.isSafeInteger(m.value)||m.value<0||m.value>1e11||!Number.isFinite(Date.parse(m.at))))return
-  const newest=Math.max(...metrics.map(m=>Date.parse(m.at)))
-  if(newest<=latest)return
+  let changed=false
+  for(const key of keys){
+   data[key]??={}
+   for(const type of ['followers','likes']){
+    const m=incoming?.[key]?.[type],old=data[key][type]
+    if(!m||!Number.isSafeInteger(m.value)||m.value<0||m.value>1e11||
+       !Number.isFinite(Date.parse(m.at))||Date.parse(m.at)>Date.now()+300000)continue
+    if(type==='likes'&&key!=='tiktok'&&(!Number.isSafeInteger(m.posts)||m.posts<1||m.posts>5000||m.posts<old?.posts))continue
+    if(old&&Date.parse(old.at)>=Date.parse(m.at))continue
+    data[key][type]=m
+    changed=true
+   }
+  }
+  if(!changed||keys.some(k=>!data[k].followers||!data[k].likes))return
   const rows=document.createDocumentFragment()
   function sum(metric){
    const parts=keys.map(key=>data[key][metric])
@@ -186,7 +211,6 @@ if(form){
     cell.textContent=(m.rounded?'≈ ':'')+format.format(m.value)
     const time=document.createElement('time')
     time.dateTime=m.at
-    time.textContent=stamp.format(new Date(m.at)).replace(',','')
     cell.append(time)
    }
    rows.append(tr)
@@ -196,20 +220,25 @@ if(form){
   document.getElementById('community-fans').textContent=sum('followers')
   document.getElementById('community-likes').textContent=sum('likes')
   panel.hidden=false
-  latest=newest
+  updateAges()
  }
  async function refresh(){
-  if(document.hidden||busy||Date.now()-requested<60000)return
+  if(document.hidden||busy)return
+  updateAges()
+  if(Date.now()-requested<15000)return
   busy=true
   requested=Date.now()
   try{
-   const response=await fetch('/community.json',{credentials:'omit',cache:'no-cache',redirect:'error',signal:AbortSignal.timeout(8500)})
+   // One public cache key per minute, shared by every visitor and language.
+   const response=await fetch('/community.json?v='+Math.floor(requested/60000),{credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(8500)})
    if(response.ok)render(await response.json())
   }catch{}finally{busy=false}
  }
+ panel.addEventListener('toggle',()=>{if(panel.open)refresh()})
+ window.addEventListener('online',refresh)
  document.addEventListener('visibilitychange',refresh)
  window.addEventListener('pageshow',refresh)
- setInterval(refresh,300000)
+ setInterval(refresh,60000)
  refresh()
 })()
 

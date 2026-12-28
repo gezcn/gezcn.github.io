@@ -19,7 +19,7 @@ function visible(html) {
   return html.replace(/<[^>]*>/g, ' ').replace(/&(?:nbsp|#160|#xa0);/gi, ' ').replace(/\s+/g, ' ').trim()
 }
 
-function parseCard(html) {
+export function parseCard(html) {
   const card = html.replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(script|style|template|noscript)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, '')
   // Both the visible username and its destination must identify our profile.
@@ -27,9 +27,22 @@ function parseCard(html) {
   const names = [...card.matchAll(links)].filter(m => /^@?gezcn$/i.test(visible(m[2])))
   if (names.length !== 1) throw new Error('TikTok: Profil nicht eindeutig')
   const name = names[0]
-  // Match only the three adjacent profile figures, never the individual videos.
-  const info = visible(card.slice(name.index + name[0].length, name.index + name[0].length + 12000))
-  const metrics = /^([\d.,]+(?: ?[KMB])?) Following ([\d.,]+(?: ?[KMB])?) Followers ([\d.,]+(?: ?[KMB])?) Likes\b/i.exec(info)
+  // Some card versions insert extra labels between the name and the counters.
+  // Read only the visible public profile counters. No video or caption totals.
+  const blocks = /<div\b[^>]*\bdata-e2e=["']creator-profile-userInfo-NumberContainer["'][^>]*>([\s\S]*?)<\/div>/gi
+  const figures = [...card.matchAll(blocks)].map(match=>visible(match[1]))
+  if(figures.length){
+    const values = label => figures.map(x=>label.exec(x)?.[1]).filter(Boolean)
+    const fans = values(/^([\d.,]+(?: ?[KMB])?) (?:Followers?|Follower:innen)$/i)
+    const hearts = values(/^([\d.,]+(?: ?[KMB])?) (?:Likes?|Gefällt mir)$/i)
+    if(fans.length===1 && hearts.length===1){
+      const followers=count(fans[0]),likes=count(hearts[0])
+      return {followers:followers.value,likes:likes.value,approxFollowers:followers.approx,approxLikes:likes.approx}
+    }
+    if(fans.length>1 || hearts.length>1)throw new Error('TikTok: mehrdeutige Profilzahlen')
+  }
+  const info = visible(card.slice(name.index + name[0].length))
+  const metrics = /^([\d.,]+(?: ?[KMB])?) (?:Following|Folge ich) ([\d.,]+(?: ?[KMB])?) Followers? ([\d.,]+(?: ?[KMB])?) (?:Likes?|Gefällt mir)\b/i.exec(info)
   if (!metrics) throw new Error('TikTok: Profilzahlen fehlen')
   const followers = count(metrics[2])
   const likes = count(metrics[3])

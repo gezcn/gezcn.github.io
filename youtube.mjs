@@ -109,10 +109,17 @@ export function parseWatch(html, id) {
 async function read(url, mime, parse) {
   try {
     const response = await fetch(url, {redirect:'error', credentials:'omit', signal:AbortSignal.timeout(12000)})
-    if (response.status !== 200 || !mime.test(response.headers.get('content-type') || '')) return null
+    const source=url===profile?'channel':url===feed?'feed':'video'
+    if (response.status !== 200 || !mime.test(response.headers.get('content-type') || '')) {
+      console.error('YouTube',source,'HTTP',response.status)
+      await response.body?.cancel()
+      return null
+    }
     const text = await response.text()
-    return text.length <= 8_000_000 ? parse(text) : null
-  } catch { return null }
+    const result=text.length <= 8_000_000 ? parse(text) : null
+    if(result==null)console.error('YouTube',source,'no confirmed public metrics')
+    return result
+  } catch (e) { console.error('YouTube unavailable',e.name);return null }
 }
 
 export async function youtube() {

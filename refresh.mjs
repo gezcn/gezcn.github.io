@@ -18,14 +18,14 @@ function clean(m){
 const data=JSON.parse(readFileSync(file,'utf8'))
 let prior={}
 try{
- const res=await fetch('https://gezcn.com/community.json',{
+ const res=await fetch('https://gezcn.com/community.json?v='+Math.floor(Date.now()/60000),{
   credentials:'omit',redirect:'error',cache:'no-store',signal:AbortSignal.timeout(9000)
  })
  if(res.ok&&res.headers.get('content-type')?.includes('application/json')){
   const text=await res.text()
   if(text.length<4096)prior=JSON.parse(text)
  }
-}catch{}
+}catch{console.log('Previous public snapshot unavailable')}
 for(const name of keys){
  for(const type of ['followers','likes']){
   const base=clean(data[name][type])
@@ -39,7 +39,11 @@ for(const name of keys){
 const jobs={instagram,tiktok,youtube}
 await Promise.all(keys.map(async name=>{
  let result
- try{result=await jobs[name]()}catch{}
+ try{result=await jobs[name]()}catch(e){
+  // Never publish response bodies, redirect URLs or account details in logs.
+  const reason=name==='tiktok'&&/^TikTok: [^\r\n]{1,70}$/.test(e.message)?e.message:e.name
+  console.log(name,'source unavailable',reason)
+ }
  const current=data[name]
  for(const key of ['followers','likes']){
   const old=current[key]
@@ -51,9 +55,14 @@ await Promise.all(keys.map(async name=>{
   })
   // Public social previews may lag well behind a verified profile.
   // Never publish a truncated post list, an implausible drop or a new date on error.
-  if(next && next.at>old.at && (!old.posts||next.posts>=old.posts) &&
-     (next.value>=old.value*.92 || old.value<20 && next.value>=old.value-1)){
+  const missing=!next?'unavailable':next.at<=old.at?'older reading':
+   old.posts&&!(next.posts>=old.posts)?'incomplete list':
+   next.value<old.value*.92&&!(old.value<20&&next.value>=old.value-1)?'stale or unexpected drop':''
+  if(!missing){
    current[key]=next
+  }else{
+   const issue=name+' '+key+' — '+missing+'; last confirmed '+old.at
+   console.log((Date.now()-Date.parse(old.at)>90*60000?'::warning::':'')+issue)
   }
   console.log(name,key,current[key].value,current[key]===old?'retained':'updated',current[key].at)
  }

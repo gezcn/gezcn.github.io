@@ -90,6 +90,7 @@ em{color:var(--accent);font-weight:400}
 .numbers tbody tr{border-top:1px solid var(--line)}
 .numbers td{padding:7px 0;color:var(--ink);font-weight:600}
 .numbers time{display:block;color:var(--muted);font-size:11px;font-weight:400}
+.numbers time.delayed span{display:block;color:var(--accent);font-weight:500}
 .numbers p{font-size:12px;line-height:1.45;margin-top:5px;text-wrap:pretty}
 @media(max-width:365px){
  .community{font-size:12px}

@@ -15,7 +15,7 @@ async function read(path) {
   })
   if (response.status !== 200 || !/^text\/html\b/i.test(response.headers.get('content-type') || '')) {
     await response.body?.cancel()
-    throw Error('Instagram unavailable')
+    throw Error('Instagram HTTP '+response.status)
   }
   const decoder = new TextDecoder()
   let html = '', size = 0
@@ -63,6 +63,9 @@ function likes(html, post) {
 
 export async function instagram() {
   let total = 0, measuredPosts = 0, publicFollowers = null
+  // The profile and embedded posts are independent measurements.
+  try { publicFollowers = profile(await read(account + '/')) }
+  catch (e) { console.log('Instagram profile unavailable', /^Instagram HTTP \d{3}$/.test(e.message)?e.message:e.name) }
   try {
     // The first embed is the availability check. Stop on any incomplete card,
     // login page, redirect, limit or timeout; never publish a partial sum.
@@ -72,8 +75,8 @@ export async function instagram() {
       total += n
       measuredPosts++
     }
-    if (measuredPosts) publicFollowers = profile(await read(account + '/'))
-  } catch { /* Leave unavailable measurements null. No retries. */ }
+  } catch (e) { console.log('Instagram posts unavailable', e.name) }
+  if(measuredPosts!==posts.length)console.log('Instagram complete cards', measuredPosts, '/', posts.length)
   return {
     checkedAt: new Date().toISOString(),
     followers: publicFollowers,
