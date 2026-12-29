@@ -6,7 +6,8 @@ import {locales,folder,load,localPage,localScript} from './locales.mjs'
 
 process.chdir(path.dirname(fileURLToPath(import.meta.url)))
 const pages=['index.html','kontakt.html','impressum.html','datenschutz.html']
-const assets=['community.json','style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif']
+const preview='gezcn-home-interior.jpg'
+const assets=['community.json','style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif',preview]
 const files=[...pages,...assets]
 const business='gezcn.business@gmail.com'
 const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
@@ -43,6 +44,9 @@ function assemble(release){
   for(const lang of locales){
    const t=catalogs.get(lang), prefix=folder(lang)
    if(name==='index.html'){
+    const picture=output.get(preview)
+    check(picture?.length>1024&&picture.length<600000&&picture.readUInt16BE(0)===0xffd8,'JPEG für die Linkvorschau prüfen.')
+    check(source.split('property="og:image"').length===2&&source.includes('property="og:image" content="https://gezcn.com/'+preview+'"'),'Bildadresse der Linkvorschau prüfen.')
     output.set(prefix+'script.js',localScript(fs.readFileSync('script.js','utf8'),t))
    }
    let translated=localPage(source,name,lang,t)
