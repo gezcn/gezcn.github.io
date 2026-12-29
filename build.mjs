@@ -7,7 +7,7 @@ import {locales,folder,load,localPage,localScript} from './locales.mjs'
 process.chdir(path.dirname(fileURLToPath(import.meta.url)))
 const pages=['index.html','kontakt.html','impressum.html','datenschutz.html']
 const preview='gezcn-home-interior.jpg'
-const assets=['community.json','style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif',preview]
+const assets=['community.json','style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif','zoha.avif',preview]
 const files=[...pages,...assets]
 // HTML character references preserve the same accessible, copyable mail link
 // without printing a plain address in the source. This only deters simple bots.

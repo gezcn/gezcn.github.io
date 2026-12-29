@@ -400,3 +400,41 @@ html[dir=rtl] .deal strong{display:inline-block}
  .community summary{font-size:12px}
  .community summary span svg{display:none}
 }
+
+/* Partnerangebote */
+.offers-head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,44px)}
+.offers-head h2{font-size:clamp(35px,4vw,60px)}
+.offers-head nav{display:flex;flex-wrap:wrap;gap:10px}
+.offers-head nav a{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:8px 16px;min-height:44px;border:1px solid #ad9c88;border-radius:28px;font-size:15px;font-weight:550;line-height:1.35}
+.offers-head nav a:hover{background:var(--cream)}
+.offers-head nav svg{width:15px;height:15px}
+.offer-grid{scroll-margin-top:14px}
+.offer-grid + .offer-grid{margin-top:clamp(36px,4vw,64px);padding-top:clamp(36px,4vw,64px);border-top:1px solid #cabcaa;scroll-margin-top:0}
+.offer-grid .deal{margin-top:0}
+.offer-grid .deal h3{font-size:clamp(32px,3.2vw,48px)}
+.offer-grid .fineprint:last-child{margin-bottom:0}
+#zoha .offer-photo img{object-position:center 55%}
+#zoha figcaption{position:absolute;inset-inline-start:12px;bottom:12px;color:#fffcf6;background:rgb(42 29 18 / .81);padding:4px 10px;border-radius:4px;font-size:12px;line-height:1.45}
+.zoha-intro{max-width:48ch;color:#55463a;text-wrap:pretty}
+.zoha-request{min-height:44px;margin-block:8px 22px;gap:8px}
+.zoha-request svg:first-child{stroke-width:1.85}
+@media(min-width:801px){
+ .offer-photo{min-height:400px}
+ #zoha .offer-photo{grid-area:1/2}
+ #zoha .offer-details{grid-area:1/1}
+}
+@media(min-width:801px) and (max-width:1080px){.offers-head{width:91%}}
+@media(max-width:800px){
+ .offers-head{width:min(88%,540px);gap:17px}
+ .offers-head h2{font-size:clamp(29px,8.75vw,45px);overflow-wrap:anywhere}
+ .offers-head nav{width:100%;gap:8px}
+ .offers-head nav a{flex:auto;font-size:14px;padding:9px 11px;gap:5px}
+ .offer-grid .deal h3{font-size:clamp(27px,7vw,35px)}
+ #zoha .offer-photo{height:clamp(184px,56vw,304px)}
+ .zoha-request{font-size:14px}
+}
+@media(max-width:365px){
+ .offers-head nav a{font-size:13px;padding:8px 6px}
+ .offer-grid .deal{gap:7px;flex-wrap:wrap}
+ .zoha-request{gap:6px}
+}

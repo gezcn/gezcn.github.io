@@ -299,6 +299,7 @@ if(form){
  }
  const links=new Map([
   ['https://kavehome.com/',['kave_home_click']],
+  ['https://bems-home.de/',['zoha_click']],
   ['https://www.instagram.com/gezcnn/',['instagram_click']],
   ['https://www.instagram.com/gezcnn/reels/',['instagram_click']],
   ['https://www.tiktok.com/@gezcn',['tiktok_click']],
