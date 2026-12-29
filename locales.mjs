@@ -66,6 +66,9 @@ export function localPage(html,name,lang,t){
  const menu=selector(lang,name,t)
  let page=translate(html,t)
   .replace('<html lang="de">','<html lang="'+lang+'"'+(lang==='ar'?' dir="rtl"':'')+'>')
+  .replace(/<a class="word" href="([^"]+)">GEZCN<\/a>/,(_,href)=>
+    '<div class="copyright"><a class="word" dir="ltr" href="'+href+'">© 2026 GEZCN | Home &amp; Interior</a> <small>'+escape(t.t141)+'</small></div>')
+ if(!page.includes('class="copyright"'))throw Error('Urheberrechtshinweis fehlt: '+name)
  if(home){
   const alternatives=[...locales,'x-default'].map(to=>'<link rel="alternate" hreflang="'+to+'" href="'+base(to==='x-default'?'de':to)+'">').join('\n')
   page=page.replace(/<a href="kontakt\.html" class="contact-link">.*?<\/a>/,
@@ -90,7 +93,7 @@ export function localPage(html,name,lang,t){
 
 export function localScript(source,t){
  // The public script needs only the interaction copy, never the full catalog.
- const live=['t042','t071',...Object.keys(master).filter(id=>id>='t116'&&id!=='t127')]
+ const live=['t042','t071',...Object.keys(master).filter(id=>id>='t116'&&id<='t138'&&id!=='t127')]
  for(const id of live){
   const gap=id==='t131'?' ':''
   const token="'"+master[id]+gap+"'"

@@ -139,7 +139,9 @@ em{color:var(--accent);font-weight:400}
 .cooperate{padding:clamp(56px,7vw,100px) 0;gap:30px}
 footer{padding:20px 0 max(28px,env(safe-area-inset-bottom));color:#433b32}
 footer .frame{border-top:1px solid var(--line);padding-top:24px;gap:22px;flex-wrap:wrap}
-footer .word{font-size:23px}
+footer .copyright{display:grid;gap:3px}
+footer .copyright .word{font:500 16px/1.45 var(--serif);letter-spacing:.025em;width:fit-content}
+footer .copyright small{font-size:12px;line-height:1.55;color:var(--muted)}
 footer nav{font-size:14px;flex-wrap:wrap;gap:8px 26px}
 @media(hover:hover){
  .channel:hover .exit,.story:hover h3 svg,.inline-link:hover svg{transform:translate(2px,-2px)}
@@ -160,6 +162,15 @@ footer nav{font-size:14px;flex-wrap:wrap;gap:8px 26px}
 .contact,.textpage{padding:clamp(55px,8vw,116px) 0;min-height:70vh}
 .contact{align-items:start}
 .contact .intro{max-width:39ch}
+.mail-disclosure{max-width:100%;margin-bottom:4px}
+.mail-disclosure summary{display:flex;align-items:center;width:fit-content;max-width:100%;min-height:46px;list-style:none;gap:10px;padding:10px 16px;border:1px solid #b7a795;border-radius:26px;font-size:15px;font-weight:500;cursor:pointer;line-height:1.4}
+.mail-disclosure summary::-webkit-details-marker{display:none}
+.mail-disclosure summary:hover,.mail-disclosure[open] summary{background:var(--canvas);border-color:var(--accent)}
+.mail-disclosure summary svg{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.mail-disclosure summary .chevron{width:16px;height:16px}
+.mail-disclosure[open] .chevron{transform:rotate(180deg)}
+.mail-disclosure:not([open]) .conceal,.mail-disclosure[open] .reveal{display:none}
+.mail-disclosure .textlink{display:block;width:fit-content;max-width:100%;margin-top:8px;line-height:1.65;padding:10px 0;color:var(--accent);border:0;text-decoration:underline}
 .textpage{max-width:780px}
 .textpage h2{font-size:32px;margin:40px 0 15px}
 .textpage p,.textpage address{margin:16px 0;font-style:normal;overflow-wrap:anywhere}

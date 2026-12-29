@@ -9,7 +9,10 @@ const pages=['index.html','kontakt.html','impressum.html','datenschutz.html']
 const preview='gezcn-home-interior.jpg'
 const assets=['community.json','style.css','script.js','CNAME','robots.txt','sitemap.xml','favicon.svg','ankleide.avif','pendelleuchten.avif','esstisch.avif','gaeste-wc.avif',preview]
 const files=[...pages,...assets]
-const business='gezcn.business@gmail.com'
+// HTML character references preserve the same accessible, copyable mail link
+// without printing a plain address in the source. This only deters simple bots.
+const business=['gezcn.business','gmail.com'].join('@')
+const emailHtml=Array.from(business,c=>'&#'+c.codePointAt(0)+';').join('')
 const escape=value=>value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])
 const check=(condition,message)=>{if(!condition)throw Error(message)}
 function renderAddress(input){
@@ -50,7 +53,11 @@ function assemble(release){
     output.set(prefix+'script.js',localScript(fs.readFileSync('script.js','utf8'),t))
    }
    let translated=localPage(source,name,lang,t)
-   translated=translated.replaceAll('@@EMAIL@@',()=>escape(business)).replace('@@ADDRESS@@',()=>address)
+   translated=translated.replaceAll('@@EMAIL@@',()=>emailHtml).replace('@@ADDRESS@@',()=>address)
+   check(!translated.includes(business),'Uncodierte Mailadresse in '+name)
+   if(name==='impressum.html'||name==='datenschutz.html'){
+    check(translated.includes('href="mailto:'+emailHtml+'">'+emailHtml+'</a>'),'E-Mail muss direkt erreichbar sein.')
+   }
    if(name==='kontakt.html'){
     translated=translated.replace('@@FORM_URL@@',()=>escape(formURL))
      .replace('@@CONNECT@@',()=>release?formURL+' https://script.googleusercontent.com':"'none'")
