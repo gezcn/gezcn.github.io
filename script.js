@@ -5,7 +5,7 @@ const languagePicker=document.querySelector('details.locale')
 if(languagePicker){
  const toggle=languagePicker.querySelector('summary')
  function syncHash(){
-  const hash=['#ideen','#codes','#plattformen','#statistik','#start','#inhalt'].includes(location.hash)?location.hash:''
+  const hash=['#ideen','#codes','#homary','#kave-home','#zoha','#plattformen','#statistik','#start','#inhalt'].includes(location.hash)?location.hash:''
   for(const link of languagePicker.querySelectorAll('a'))link.hash=hash
  }
  syncHash()
@@ -18,6 +18,10 @@ if(languagePicker){
   }
  })
  window.addEventListener('pageshow',()=>{languagePicker.open=false})
+}
+// A local hint for iPhone/iPad visitors who prefer shopping in Safari.
+if(/iPhone|iPad|iPod/i.test(navigator.userAgent)&&/Instagram|TikTok|BytedanceWebview|musical_ly|trill/i.test(navigator.userAgent)){
+ for(const tip of document.querySelectorAll('.safari-tip'))tip.hidden=false
 }
 let reportCodeCopy
 if(document.getElementById('copy')){
@@ -298,6 +302,8 @@ if(form){
   return direct
  }
  const links=new Map([
+  ['https://homary.pxf.io/OY2KjN',['homary_click']],
+  ['https://www.tiktok.com/@gezcn/video/7723981957729701153',['room_click',{room:'ankleide'}]],
   ['https://kavehome.com/',['kave_home_click']],
   ['https://bems-home.de/',['zoha_click']],
   ['https://www.instagram.com/gezcnn/',['instagram_click']],
