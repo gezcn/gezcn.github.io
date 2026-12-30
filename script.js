@@ -23,6 +23,35 @@ if(languagePicker){
 if(/iPhone|iPad|iPod/i.test(navigator.userAgent)&&/Instagram|TikTok|BytedanceWebview|musical_ly|trill/i.test(navigator.userAgent)){
  for(const tip of document.querySelectorAll('.safari-tip'))tip.hidden=false
 }
+for(const button of document.querySelectorAll('.link-copy')){
+ const link=document.getElementById(button.dataset.copyLink)
+ if(!link)continue
+ const url=link.href, text=button.querySelector('span'), target=button.nextElementSibling
+ const label=text.textContent
+ target.textContent=url
+ button.hidden=false
+ let reset
+ button.addEventListener('click',async()=>{
+  clearTimeout(reset)
+  try{
+   await navigator.clipboard.writeText(url)
+   text.textContent='Kopiert!'
+   button.querySelector('use').setAttribute('href','#tick')
+   reset=setTimeout(()=>{
+    text.textContent=label
+    button.querySelector('use').setAttribute('href','#two')
+   },2500)
+  }catch{
+   text.textContent=label
+   button.querySelector('use').setAttribute('href','#two')
+   const selection=window.getSelection()
+   const range=document.createRange()
+   range.selectNodeContents(target)
+   selection.removeAllRanges()
+   selection.addRange(range)
+  }
+ })
+}
 let reportCodeCopy
 if(document.getElementById('copy')){
 const copy=document.getElementById('copy'),code=document.getElementById('code')
@@ -302,7 +331,8 @@ if(form){
   return direct
  }
  const links=new Map([
-  ['https://homary.pxf.io/OY2KjN',['homary_click']],
+  ['https://homary.pxf.io/gezcn-insel',['homary_click']],
+  ['https://homary.pxf.io/gezcn',['homary_shop_click']],
   ['https://www.tiktok.com/@gezcn/video/7723981957729701153',['room_click',{room:'ankleide'}]],
   ['https://kavehome.com/',['kave_home_click']],
   ['https://bems-home.de/',['zoha_click']],
