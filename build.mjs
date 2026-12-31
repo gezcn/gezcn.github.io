@@ -3,6 +3,7 @@ import path from 'node:path'
 import {createHash} from 'node:crypto'
 import {fileURLToPath} from 'node:url'
 import {locales,folder,load,localPage,localScript} from './locales.mjs'
+import {shortLinks,renderShortcut} from './kurzlinks.mjs'
 
 process.chdir(path.dirname(fileURLToPath(import.meta.url)))
 const pages=['index.html','kontakt.html','impressum.html','datenschutz.html']
@@ -74,6 +75,12 @@ function assemble(release){
    output.set(prefix+name,translated)
   }
  }
+ const home=output.get('index.html')
+ for(const link of shortLinks){
+  const key=link.slug+'/index.html'
+  check(/^[a-z]+$/.test(link.slug)&&!output.has(key)&&!locales.includes(link.slug),'Kurzlink-Pfad prüfen.')
+  output.set(key,renderShortcut(home,link,escape))
+ }
  return output
 }
 const release=process.argv.includes('--release')
@@ -81,7 +88,7 @@ const built=assemble(release)
 if(!process.argv.includes('--check')){
  if(!fs.existsSync('dist'))fs.mkdirSync('dist')
  check(fs.lstatSync('dist').isDirectory(),'Ausgabepfad prüfen.')
- const dirs=locales.filter(lang=>lang!=='de')
+ const dirs=[...locales.filter(lang=>lang!=='de'),...shortLinks.map(link=>link.slug)]
  for(const lang of dirs){
   const destination=path.join('dist',lang)
   if(!fs.existsSync(destination))fs.mkdirSync(destination)
@@ -97,4 +104,4 @@ if(!process.argv.includes('--check')){
  }
  for(const [name,bytes] of built)fs.writeFileSync('dist/'+name,bytes)
 }
-console.log('24 Seiten in sechs Sprachen geprüft. '+(release?'Freigabefassung.':'Vorschau mit deaktiviertem Formular.'))
+console.log('24 Seiten in sechs Sprachen und '+shortLinks.length+' Kurzlinks geprüft. '+(release?'Freigabefassung.':'Vorschau mit deaktiviertem Formular.'))
