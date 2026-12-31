@@ -419,7 +419,13 @@ html[dir=rtl] .deal strong{display:inline-block}
 #esstisch figcaption,#zoha figcaption{position:absolute;inset-inline-start:12px;bottom:12px;color:#fffcf6;background:rgb(42 29 18 / .81);padding:4px 10px;border-radius:4px;font-size:12px;line-height:1.45}
 #esstisch figcaption{bottom:auto;top:12px}
 .table-intro,.zoha-intro{max-width:48ch;color:#55463a;text-wrap:pretty}
-.zoha-request{min-height:44px;margin-block:8px 22px;gap:8px}
+.zoha-request{gap:10px;margin-top:18px}
+#zoha-invite{margin-top:14px;line-height:1.45;text-wrap:pretty}
+#zoha-invite strong{color:#734021;user-select:all;-webkit-user-select:all}
+#zoha-help{margin:6px 0 20px;font-size:14px;line-height:1.5;color:#685949;text-wrap:pretty}
+#zoha-help a{display:inline-block;text-decoration:underline;font-weight:600}
+#zoha .shop:not(.zoha-request){margin-top:0;background:transparent;color:var(--ink);border:1px solid #9a8775;min-height:50px;font-size:16px}
+#zoha .shop:not(.zoha-request):hover{background:#faf8f3}
 .zoha-request svg:first-child{stroke-width:1.85}
 @media(min-width:801px){
  .offer-photo{min-height:400px}
@@ -434,7 +440,7 @@ html[dir=rtl] .deal strong{display:inline-block}
  .offers-head nav a{flex:auto;font-size:14px;padding:9px 11px;gap:5px}
  .offer-grid .deal h3{font-size:clamp(27px,7vw,35px)}
  #esstisch .offer-photo,#zoha .offer-photo{height:clamp(184px,56vw,304px)}
- .zoha-request{font-size:14px}
+ .zoha-request{font-size:16px}
 }
 @media(max-width:365px){
  .offers-head nav a{font-size:13px;padding:8px 6px}

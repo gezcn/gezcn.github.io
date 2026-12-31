@@ -104,7 +104,7 @@
   "t103": "Nur mit deiner Einwilligung lade ich auf der Startseite von gezcn.com Google Analytics 4. Anbieter ist Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Rechtsgrundlagen sind § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 Buchst. a DSGVO. Ich nutze die Statistik, um zu sehen, welche Wohnideen und Links euch interessieren und wie ihr die Seite findet.",
   "t104": "Erfasst werden Aufrufe, Uhrzeiten, Nutzungsdauer, die erkennbare Herkunft des Besuchs, Klicks auf Videos, Profile, die Rabattübersicht und die Shops sowie das erfolgreiche Kopieren des Rabattcodes. Google erhält technische Angaben wie Gerätemodell, Bildschirmauflösung, Browser- und Betriebssystemversion sowie Sprache. Aus deiner IP-Adresse kann Google den Standort ungefähr bis zur Stadt bestimmen. Für die Statistik verwende ich keine GPS-Daten. Bei Aufrufen aus der EU verwirft Google die IP-Adresse nach der Standortbestimmung. Eingaben aus dem Kontaktformular gehen nicht an Analytics.",
   "t105": "Externe Inhalte und Partnerlinks",
-  "t106": "Für die Community-Zahlen lädt dein Browser nur eine kleine Datei von gezcn.com. Dabei werden keine Cookies gesetzt oder an die sozialen Netzwerke übermittelt. Bilder, Schriften und Symbole werden lokal bereitgestellt oder stammen von deinem Gerät. Beim Kopieren des Rabattcodes wird der bisherige Inhalt deiner Zwischenablage ersetzt. Die Seite liest ihn nicht aus.",
+  "t106": "Für die Community-Zahlen lädt dein Browser nur eine kleine Datei von gezcn.com. Dabei werden keine Cookies gesetzt oder an die sozialen Netzwerke übermittelt. Bilder, Schriften und Symbole werden lokal bereitgestellt oder stammen von deinem Gerät. Beim Kopieren des Rabattcodes oder des Stichworts „ZOHA“ wird der bisherige Inhalt deiner Zwischenablage ersetzt. Die Seite liest ihn nicht aus.",
   "t107": "Erst wenn du einen externen Link öffnest, ruft dein Browser die verlinkte Seite auf. Der jeweilige Anbieter erhält dabei technische Daten wie deine IP-Adresse. Das gilt auch für Instagram, TikTok, YouTube, Kave Home und ZOHA by Bems Home. Dort gelten die Datenschutzhinweise der jeweiligen Anbieter.",
   "t108": "Die gekennzeichneten Partnerlinks zu Kave Home und ZOHA by Bems Home enthalten je eine feste Kennung für GEZCN. So können die Shops Käufe unserer Zusammenarbeit zuordnen. Das ist auch bei Verwendung eines Rabattcodes möglich. Ich kann eine Provision erhalten.",
   "t109": "Kontakt und Zusammenarbeit",
@@ -151,8 +151,8 @@
   "t150": "10 % mit Code",
   "t151": "Helles Geschirr und ein geriffeltes Glas auf einem Holztisch im Sonnenlicht.",
   "t152": "KI-Symbolbild",
-  "t153": "Bei ZOHA findest du Geschirr, Gläser und Vorratsdosen. Meinen Rabattcode teile ich nur auf Social Media.",
-  "t154": "Code auf Instagram anfragen",
+  "t153": "Bei ZOHA findest du Geschirr, Gläser und Vorratsdosen.",
+  "t154": "Code aufrufen",
   "t155": "Zum ZOHA-Shop",
   "t156": "Gib den Code beim Bezahlen ein. Wenn du über meinen Link oder mit meinem Code einkaufst, kann ich eine Provision erhalten.",
   "t157": "Ankleideinsel von Homary",
@@ -179,5 +179,8 @@
   "t178": "Für unsere Tischgröße wählst du 220 × 105 cm. Die 4 cm starke Platte gibt’s in geölter Wildeiche oder in hellem Bianco.",
   "t179": "Bodahl Colorado in zwei schönen Farben entdecken",
   "t180": "Der Link zum Esstisch bei Massive Naturmöbel führt über das Partnernetzwerk ADCELL. Wenn du ihn öffnest, können ADCELL und der Shop einen späteren Kauf über eine Kennung meinem Link zuordnen. Dafür kann ich eine Provision erhalten.",
-  "t181": "Massive Naturmöbel"
+  "t181": "Massive Naturmöbel",
+  "t182": "Schreibe mir {1}ZOHA{2} und erhalte einen exklusiven 10 %-Rabattcode.",
+  "t183": "Der Button kopiert „ZOHA“. Im Instagram-Chat mit {1}@gezcnn{2} einfügen und senden.",
+  "t184": "Schick „ZOHA“ per Instagram-Nachricht an {1}@gezcnn{2}."
 }

@@ -52,6 +52,23 @@ for(const button of document.querySelectorAll('.link-copy')){
   }
  })
 }
+// Keep the native Instagram app link intact, even when clipboard access fails.
+const zohaChat=document.querySelector('.zoha-request')
+if(zohaChat&&navigator.clipboard?.writeText){
+ const pasteTip=document.querySelector('.zoha-paste')
+ const manualTip=document.querySelector('.zoha-manual')
+ pasteTip.hidden=false
+ manualTip.hidden=true
+ zohaChat.addEventListener('click',async event=>{
+  if(!event.isTrusted||event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  try{
+   await navigator.clipboard.writeText('ZOHA')
+  }catch{
+   pasteTip.hidden=true
+   manualTip.hidden=false
+  }
+ })
+}
 let reportCodeCopy
 if(document.getElementById('copy')){
 const copy=document.getElementById('copy'),code=document.getElementById('code')
@@ -336,6 +353,7 @@ if(form){
   ['https://www.tiktok.com/@gezcn/video/7723981957729701153',['room_click',{room:'ankleide'}]],
   ['https://kavehome.com/',['kave_home_click']],
   ['https://t.adcell.com/click.php',['esstisch_click']],
+  ['https://ig.me/m/gezcnn',['zoha_dm_click']],
   ['https://bems-home.de/',['zoha_click']],
   ['https://www.instagram.com/gezcnn/',['instagram_click']],
   ['https://www.instagram.com/gezcnn/reels/',['instagram_click']],

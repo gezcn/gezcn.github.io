@@ -104,7 +104,7 @@
   "t103": "Google Analytics 4’ü gezcn.com ana sayfasında yalnızca onay verirsen yüklüyorum. Hizmeti Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, İrlanda sağlıyor. Hukuki dayanaklar TDDDG m. 25(1) ve GDPR m. 6(1)(a) hükümleridir. İstatistikleri, hangi dekorasyon fikirlerinin ve linklerin ilgini çektiğini ve siteyi nasıl bulduğunu öğrenmek için kullanıyorum.",
   "t104": "Sayfa görüntülemeleri, ziyaret saatleri ve süresi, belirlenebildiği ölçüde ziyaretin kaynağı, videolara, profillere, indirimler bölümüne ve mağazalara yapılan tıklamalar ile indirim kodunun başarıyla kopyalanması kaydedilir. Google, cihaz modeli, ekran çözünürlüğü, tarayıcı ve işletim sistemi sürümleri ile dil gibi teknik bilgileri alır. Google IP adresinden yaklaşık konumunu şehir düzeyine kadar belirleyebilir. İstatistikler için GPS verilerini kullanmıyorum. AB’den yapılan ziyaretlerde Google, konumu belirledikten sonra IP adresini siler. İletişim formuna girdiğin bilgiler Analytics’e gönderilmez.",
   "t105": "Harici içerikler ve satış ortaklığı linkleri",
-  "t106": "Takipçi, abone ve beğeni sayılarını göstermek için tarayıcın yalnızca gezcn.com’dan küçük bir dosya indirir. Bu sırada cihazına çerez yerleştirilmez ve sosyal ağlara çerez gönderilmez. Görseller, yazı tipleri ve simgeler yerel olarak sunulur veya cihazından alınır. İndirim kodunu kopyaladığında panondaki önceki içeriğin yerini bu kod alır. Site, panonun önceki içeriğini okumaz.",
+  "t106": "Takipçi, abone ve beğeni sayılarını göstermek için tarayıcın yalnızca gezcn.com’dan küçük bir dosya indirir. Bu sırada cihazına çerez yerleştirilmez ve sosyal ağlara çerez gönderilmez. Görseller, yazı tipleri ve simgeler yerel olarak sunulur veya cihazından alınır. İndirim kodunu veya “ZOHA” sözcüğünü kopyaladığında panonun önceki içeriği değişir. Site, panonun önceki içeriğini okumaz.",
   "t107": "Tarayıcın başka bir siteye ancak ilgili linki açtığında bağlanır. Bu sırada ilgili hizmet sağlayıcı IP adresin gibi teknik verileri alır. Bu durum Instagram, TikTok, YouTube, Kave Home ve ZOHA by Bems Home için de geçerlidir. Bu sitelerde ilgili sağlayıcının gizlilik bildirimi geçerlidir.",
   "t108": "Kave Home ve ZOHA by Bems Home için belirtilen satış ortaklığı bağlantılarının her biri GEZCN’e ait sabit bir tanımlayıcı içerir. Böylece mağazalar alışverişleri iş birliğimizle ilişkilendirebilir. Bu, indirim kodu kullandığında da mümkündür. Komisyon alabilirim.",
   "t109": "İletişim ve iş birliği",
@@ -151,8 +151,8 @@
   "t150": "Kodla %10 indirim",
   "t151": "Güneş ışığı alan ahşap bir masada açık renkli tabaklar ve çizgili bir su bardağı.",
   "t152": "Yapay zekâ ile oluşturulmuş temsili görsel",
-  "t153": "ZOHA’da tabak, bardak ve saklama kapları bulabilirsin. İndirim kodumu sadece sosyal medyada paylaşıyorum.",
-  "t154": "Kodu Instagram’dan iste",
+  "t153": "ZOHA’da tabak, bardak ve saklama kapları bulabilirsin.",
+  "t154": "Kodu al",
   "t155": "ZOHA mağazasına git",
   "t156": "Kodu ödeme sırasında gir. Bağlantım üzerinden veya kodumla alışveriş yaparsan komisyon alabilirim.",
   "t157": "Homary giyinme adası",
@@ -179,5 +179,8 @@
   "t178": "Bizim masamızla aynı ölçü için 220 × 105 cm seçeneğini işaretle. 4 cm kalınlığındaki tabla için yağlı doğal meşe veya açık renkli Bianco seçebilirsin.",
   "t179": "Bodahl Colorado’yu iki güzel renk seçeneğiyle keşfet",
   "t180": "Massive Naturmöbel’deki yemek masası bağlantısı ADCELL satış ortaklığı ağı üzerinden açılır. Bağlantıyı açtığında ADCELL ve mağaza, bir tanımlayıcı aracılığıyla sonraki alışverişini bağlantımla ilişkilendirebilir. Bu alışverişten komisyon alabilirim.",
-  "t181": "Massive Naturmöbel"
+  "t181": "Massive Naturmöbel",
+  "t182": "Bana {1}ZOHA{2} yaz, sana özel %10 indirim kodunu al.",
+  "t183": "Düğme “ZOHA” kelimesini kopyalar. Instagram’da {1}@gezcnn{2} ile sohbetine yapıştırıp gönder.",
+  "t184": "Instagram’da {1}@gezcnn{2} hesabına “ZOHA” yaz."
 }

@@ -104,7 +104,7 @@
   "t103": "I only load Google Analytics 4 on the gezcn.com homepage with your consent. The provider is Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. The legal bases are section 25(1) TDDDG and Article 6(1)(a) GDPR. I use these statistics to see which decorating ideas and links interest you and how you find the site.",
   "t104": "Analytics records page views, visit times and duration, the source of each visit where identifiable, clicks on videos, profiles, the discounts section and the shops, and successful copies of the discount code. Google receives technical details such as your device model, screen resolution, browser and operating system versions, and language. Google can use your IP address to estimate your location down to city level. I don’t use GPS data for analytics. For visits from the EU, Google discards the IP address after determining the location. Entries in the contact form are never sent to Analytics.",
   "t105": "External content and affiliate links",
-  "t106": "To display the community figures, your browser downloads only a small file from gezcn.com. This does not set any cookies or send cookies to social networks. Images, fonts and icons are served locally or come from your device. Copying the discount code replaces the previous contents of your clipboard. The site does not read those contents.",
+  "t106": "To display the community figures, your browser downloads only a small file from gezcn.com. This does not set any cookies or send cookies to social networks. Images, fonts and icons are served locally or come from your device. Copying the discount code or the keyword “ZOHA” replaces the previous contents of your clipboard. The site does not read those contents.",
   "t107": "Your browser only visits an external site when you open its link. The provider then receives technical data such as your IP address. This also applies to Instagram, TikTok, YouTube, Kave Home and ZOHA by Bems Home. Each provider’s own privacy notice applies on its site.",
   "t108": "The labelled affiliate links to Kave Home and ZOHA by Bems Home each contain a fixed identifier for GEZCN. This lets the shops attribute purchases to our partnership. They can also do this when you use a discount code. I may earn a commission.",
   "t109": "Contact and collaboration",
@@ -151,8 +151,8 @@
   "t150": "10% off with code",
   "t151": "Light stoneware and a ribbed glass on a sunlit wooden table.",
   "t152": "AI-generated illustration",
-  "t153": "ZOHA sells dinnerware, glasses and food storage containers. I only share my discount code on social media.",
-  "t154": "Ask for the code on Instagram",
+  "t153": "ZOHA sells dinnerware, glasses and food storage containers.",
+  "t154": "Get the code",
   "t155": "Shop ZOHA",
   "t156": "Enter the code at checkout. I may earn a commission if you shop through my link or use my code.",
   "t157": "Homary closet island",
@@ -179,5 +179,8 @@
   "t178": "For the same size as ours, choose 220 × 105 cm. The 4 cm thick top comes in oiled wild oak or light Bianco.",
   "t179": "Discover the Bodahl Colorado in two beautiful colours",
   "t180": "The link to the dining table at Massive Naturmöbel goes through the ADCELL affiliate network. If you open it, ADCELL and the shop can use an identifier to attribute a later purchase to my link. I may earn a commission.",
-  "t181": "Massive Naturmöbel"
+  "t181": "Massive Naturmöbel",
+  "t182": "Message me {1}ZOHA{2} for an exclusive 10% discount code.",
+  "t183": "The button copies “ZOHA”. Paste it into your Instagram chat with {1}@gezcnn{2} and send it.",
+  "t184": "Send “ZOHA” to {1}@gezcnn{2} on Instagram."
 }
