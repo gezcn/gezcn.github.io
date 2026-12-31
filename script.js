@@ -5,7 +5,7 @@ const languagePicker=document.querySelector('details.locale')
 if(languagePicker){
  const toggle=languagePicker.querySelector('summary')
  function syncHash(){
-  const hash=['#ideen','#codes','#homary','#kave-home','#zoha','#plattformen','#statistik','#start','#inhalt'].includes(location.hash)?location.hash:''
+  const hash=['#ideen','#codes','#homary','#kave-home','#esstisch','#zoha','#plattformen','#statistik','#start','#inhalt'].includes(location.hash)?location.hash:''
   for(const link of languagePicker.querySelectorAll('a'))link.hash=hash
  }
  syncHash()
@@ -335,6 +335,7 @@ if(form){
   ['https://homary.pxf.io/gezcn',['homary_shop_click']],
   ['https://www.tiktok.com/@gezcn/video/7723981957729701153',['room_click',{room:'ankleide'}]],
   ['https://kavehome.com/',['kave_home_click']],
+  ['https://t.adcell.com/click.php',['esstisch_click']],
   ['https://bems-home.de/',['zoha_click']],
   ['https://www.instagram.com/gezcnn/',['instagram_click']],
   ['https://www.instagram.com/gezcnn/reels/',['instagram_click']],

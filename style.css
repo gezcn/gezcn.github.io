@@ -414,8 +414,11 @@ html[dir=rtl] .deal strong{display:inline-block}
 .offer-grid .deal h3{font-size:clamp(32px,3.2vw,48px)}
 .offer-grid .fineprint:last-child{margin-bottom:0}
 #zoha .offer-photo img{object-position:center 55%}
-#zoha figcaption{position:absolute;inset-inline-start:12px;bottom:12px;color:#fffcf6;background:rgb(42 29 18 / .81);padding:4px 10px;border-radius:4px;font-size:12px;line-height:1.45}
-.zoha-intro{max-width:48ch;color:#55463a;text-wrap:pretty}
+#esstisch .offer-photo img{object-position:center bottom}
+#esstisch .shop{text-align:center;text-wrap:balance;padding-inline:18px}
+#esstisch figcaption,#zoha figcaption{position:absolute;inset-inline-start:12px;bottom:12px;color:#fffcf6;background:rgb(42 29 18 / .81);padding:4px 10px;border-radius:4px;font-size:12px;line-height:1.45}
+#esstisch figcaption{bottom:auto;top:12px}
+.table-intro,.zoha-intro{max-width:48ch;color:#55463a;text-wrap:pretty}
 .zoha-request{min-height:44px;margin-block:8px 22px;gap:8px}
 .zoha-request svg:first-child{stroke-width:1.85}
 @media(min-width:801px){
@@ -430,7 +433,7 @@ html[dir=rtl] .deal strong{display:inline-block}
  .offers-head nav{width:100%;gap:8px}
  .offers-head nav a{flex:auto;font-size:14px;padding:9px 11px;gap:5px}
  .offer-grid .deal h3{font-size:clamp(27px,7vw,35px)}
- #zoha .offer-photo{height:clamp(184px,56vw,304px)}
+ #esstisch .offer-photo,#zoha .offer-photo{height:clamp(184px,56vw,304px)}
  .zoha-request{font-size:14px}
 }
 @media(max-width:365px){
