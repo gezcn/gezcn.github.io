@@ -352,7 +352,6 @@ if(form){
   ['https://homary.pxf.io/gezcn',['homary_shop_click']],
   ['https://www.tiktok.com/@gezcn/video/7723981957729701153',['room_click',{room:'ankleide'}]],
   ['https://kavehome.com/',['kave_home_click']],
-  ['https://t.adcell.com/click.php',['esstisch_click']],
   ['https://ig.me/m/gezcnn',['zoha_dm_click']],
   ['https://bems-home.de/',['zoha_click']],
   ['https://www.instagram.com/gezcnn/',['instagram_click']],
@@ -377,6 +376,8 @@ if(form){
   const link=event.target.closest?.('a[href]')
   if(!link)return
   if(link.matches('a.quick[href="#codes"]'))return send('codes_view')
+  if(link.id==='bodahl-colorado')return send('esstisch_click')
+  if(link.id==='bodahl-angebote')return send('bodahl_angebote_click')
   const action=links.get(link.origin+link.pathname)
   if(action)send(...action)
  }
